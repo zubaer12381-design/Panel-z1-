@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>PANEL Z1 OFFICIAL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<style>
+body{margin:0;font-family:Arial;background:#000;color:white;text-align:center}
+.box{border:2px solid red;border-radius:20px;padding:20px;margin:20px}
+img{width:140px;border-radius:50%;border:3px solid red}
+h1{color:yellow}
+.btn{display:block;width:90%;margin:10px auto;padding:15px;border-radius:10px;font-size:18px;color:white;font-weight:bold;text-decoration:none}
+.red{background:red}.blue{background:#2196F3}
+</style>
+</head>
+<body>
+
+<div class="box">
+<img id="logo">
+<h1>PANEL Z1 OFFICIAL</h1>
+<p>TIKTOK: @panel_z1</p>
+</div>
+
+<div id="buttons"></div>
+
+<a class="btn blue" id="tgBtn" href="#">Join Telegram</a>
+<a class="btn red" id="ytBtn" href="#">Subscribe YouTube</a>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCbHB1qmS5GgpMB5SJyP7hd2EGpUhn0TV0",
+  authDomain: "ff-bd-z1.firebaseapp.com",
+  databaseURL: "https://ff-bd-z1-default-rtdb.firebaseio.com",
+  projectId: "ff-bd-z1",
+  storageBucket: "ff-bd-z1.firebasestorage.app",
+  messagingSenderId: "510971013558",
+  appId: "1:510971013558:web:b19c837df6437c5e23b917"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+db.ref("data/logo").on("value", s=>{
+  if(s.val()) document.getElementById("logo").src = s.val();
+});
+
+db.ref("data/buttons").on("value", s=>{
+  let div = document.getElementById("buttons");
+  div.innerHTML="";
+  s.forEach(x=>{
+    let d = x.val();
+    div.innerHTML += `<a class="btn red" href="${d.link}">⬇ ${d.name}</a>`;
+  });
+});
+
+db.ref("data/telegram").on("value", s=>{
+  if(s.val()) document.getElementById("tgBtn").href = s.val();
+});
+
+db.ref("data/youtube").on("value", s=>{
+  if(s.val()) document.getElementById("ytBtn").href = s.val();
+});
+</script>
+
+</body>
+</html>
