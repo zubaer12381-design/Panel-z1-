@@ -1,27 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>PANEL Z1 OFFICIAL</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
 <style>
-body{margin:0;font-family:Arial;background:#000;color:white;text-align:center}
-.box{border:2px solid red;border-radius:20px;padding:20px;margin:20px}
-img{width:140px;border-radius:50%;border:3px solid red}
-h1{color:yellow}
-.btn{display:block;width:90%;margin:10px auto;padding:15px;border-radius:10px;font-size:18px;color:white;font-weight:bold;text-decoration:none}
-.red{background:red}.blue{background:#2196F3}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#000;
+  color:white;
+  text-align:center;
+}
+.box{
+  border:2px solid red;
+  border-radius:25px;
+  padding:20px;
+  margin:20px;
+}
+img{
+  width:150px;
+  border-radius:50%;
+  border:3px solid red;
+}
+h1{color:yellow;}
+.btn{
+  display:block;
+  width:90%;
+  margin:12px auto;
+  padding:15px;
+  border-radius:12px;
+  font-size:18px;
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+}
+.red{background:red;}
+.blue{background:#2196F3;}
 </style>
 </head>
+
 <body>
 
 <div class="box">
-<img id="logo">
-<h1>PANEL Z1 OFFICIAL</h1>
-<p>TIKTOK: @panel_z1</p>
+  <img id="logo">
+  <h1 id="title">PANEL Z1 OFFICIAL</h1>
+  <p id="tiktok">TIKTOK: @panel_z1</p>
 </div>
 
 <div id="buttons"></div>
@@ -30,39 +54,26 @@ h1{color:yellow}
 <a class="btn red" id="ytBtn" href="#">Subscribe YouTube</a>
 
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyCbHB1qmS5GgpMB5SJyP7hd2EGpUhn0TV0",
-  authDomain: "ff-bd-z1.firebaseapp.com",
-  databaseURL: "https://ff-bd-z1-default-rtdb.firebaseio.com",
-  projectId: "ff-bd-z1",
-  storageBucket: "ff-bd-z1.firebasestorage.app",
-  messagingSenderId: "510971013558",
-  appId: "1:510971013558:web:b19c837df6437c5e23b917"
-};
+let btns=JSON.parse(localStorage.getItem("btns")||"[]");
 
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+function render(){
+ let b=document.getElementById("buttons"); 
+ b.innerHTML="";
+ btns.forEach(x=>{
+  b.innerHTML+=`<a class="btn red" href="${x.l}">⬇ ${x.n}</a>`;
+ });
 
-db.ref("data/logo").on("value", s=>{
-  if(s.val()) document.getElementById("logo").src = s.val();
-});
+ let lg=localStorage.getItem("logo");
+ if(lg) document.getElementById("logo").src=lg;
 
-db.ref("data/buttons").on("value", s=>{
-  let div = document.getElementById("buttons");
-  div.innerHTML="";
-  s.forEach(x=>{
-    let d = x.val();
-    div.innerHTML += `<a class="btn red" href="${d.link}">⬇ ${d.name}</a>`;
-  });
-});
+ let tg=localStorage.getItem("tg");
+ if(tg) document.getElementById("tgBtn").href=tg;
 
-db.ref("data/telegram").on("value", s=>{
-  if(s.val()) document.getElementById("tgBtn").href = s.val();
-});
+ let yt=localStorage.getItem("yt");
+ if(yt) document.getElementById("ytBtn").href=yt;
+}
 
-db.ref("data/youtube").on("value", s=>{
-  if(s.val()) document.getElementById("ytBtn").href = s.val();
-});
+render();
 </script>
 
 </body>
